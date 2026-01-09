@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع أجهزة الخدمة الذاتية - شركة الفؤاد</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 60px;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow-y: auto;
+            animation: slideIn 0.5s ease;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #764ba2;
+            padding-bottom: 15px;
+        }
+
+        .slide h2 {
+            color: #764ba2;
+            font-size: 2.2em;
+            margin: 30px 0 20px 0;
+        }
+
+        .slide h3 {
+            color: #667eea;
+            font-size: 1.6em;
+            margin: 20px 0 15px 0;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .slide ul {
+            margin: 20px 0;
+            padding-right: 30px;
+        }
+
+        .slide li {
+            margin: 10px 0;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card .number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .label {
+            font-size: 1.2em;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: right;
+            border: 1px solid #ddd;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f5f5f5;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+            margin: 30px 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-right: 50px;
+            margin: 30px 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px #667eea;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            right: 9px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 10px);
+            background: #667eea;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-right: 4px solid #667eea;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            color: #667eea;
+            z-index: 1000;
+        }
+
+        .risk-matrix {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .risk-card {
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .risk-card.high {
+            border-color: #e74c3c;
+            background: #fee;
+        }
+
+        .risk-card.medium {
+            border-color: #f39c12;
+            background: #fff9e6;
+        }
+
+        .risk-card.low {
+            border-color: #27ae60;
+            background: #eafaf1;
+        }
+
+        .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-right: 5px solid #667eea;
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 1s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="current-slide">1</span> / <span id="total-slides">15</span>
+        </div>
+
+        <!-- Slide 1: العنوان الرئيسي -->
+        <div class="slide active">
+            <h1>مشروع أجهزة الخدمة الذاتية</h1>
+            <h2>شركة الفؤاد للصرافة والحوالات المالية</h2>
+            <div style="margin-top: 50px; font-size: 1.5em; color: #666;">
+                <p>نقلة نوعية في خدمات الصرافة والحوالات المالية</p>
+                <p style="margin-top: 30px; font-size: 1.2em; color: #999;">
+                    دراسة جدوى موسّعة ومقترحات تنفيذ
+                </p>
+            </div>
+            <div class="stats-grid" style="margin-top: 60px;">
+                <div class="stat-card">
+                    <div class="number">18-24</div>
+                    <div class="label">شهر فترة الاسترداد</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">150%+</div>
+                    <div class="label">عائد الاستثمار السنوي</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">24/7</div>
+                    <div class="label">خدمة متاحة دائماً</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: الملخص التنفيذي -->
+        <div class="slide">
+            <h1>الملخص التنفيذي</h1>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>🎯 الهدف</h4>
+                    <p>إحداث نقلة نوعية في خدمات الصرافة عبر أجهزة خدمة ذاتية ذكية</p>
+                </div>
+                <div class="feature-card">
+                    <h4>💰 الاستثمار</h4>
+                    <p>150,000 - 300,000 دولار للمرحلة الأولى</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📈 العائد</h4>
+                    <p>25-35% سنوياً بعد السنة الثانية</p>
+                </div>
+                <div class="feature-card">
+                    <h4>⏱️ الاسترداد</h4>
+                    <p>18-24 شهراً</p>
+                </div>
+            </div>
+            <h3 style="margin-top: 40px;">النقاط الرئيسية:</h3>
+            <ul>
+                <li>خدمة <span class="highlight">ذكية وآمنة</span> بدون تدخل بشري</li>
+                <li>تحسين <span class="highlight">تجربة العملاء</span> وتقليل أوقات الانتظار</li>
+                <li>تقليل <span class="highlight">التكاليف التشغيلية</span> وزيادة الربحية</li>
+                <li>ريادة <span class="highlight">السوق السوري</span> في هذا المجال</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: خلفية وأهمية المشروع -->
+        <div class="slide">
+            <h1>خلفية وأهمية المشروع</h1>
+            <h2>الوضع الحالي</h2>
+            <div class="risk-matrix">
+                <div class="risk-card high">
+                    <div class="icon">⚠️</div>
+                    <h4>الضغط التشغيلي</h4>
+                    <p>ازدحام كبير في فروع الصرافة خاصة في أوقات الذروة</p>
+                </div>
+                <div class="risk-card high">
+                    <div class="icon">💸</div>
+                    <h4>التكاليف المرتفعة</h4>
+                    <p>تكاليف تشغيلية عالية (رواتب، إيجارات، تأمين)</p>
+                </div>
+                <div class="risk-card medium">
+                    <div class="icon">⏰</div>
+                    <h4>القيود الزمنية</h4>
+                    <p>خدمة محدودة بساعات العمل الرسمية</p>
+                </div>
+            </div>
+            <h2 style="margin-top: 40px;">الحاجة للمشروع</h2>
+            <ul>
+                <li>✅ تحسين تجربة العملاء: تقليل أوقات الانتظار، خدمة 24/7</li>
+                <li>✅ تقليل التكاليف: تقليل الاعتماد على الموظفين</li>
+                <li>✅ زيادة القدرة التنافسية: ريادة في السوق السوري</li>
+                <li>✅ التوسع الجغرافي: إمكانية الوصول لمواقع جديدة بتكلفة أقل</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: تحليل السوق -->
+        <div class="slide">
+            <h1>تحليل السوق والطلب</h1>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">50K-100K</div>
+                    <div class="label">معاملة شهرياً (المرحلة الأولى)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">15-20%</div>
+                    <div class="label">معدل نمو سنوي متوقع</div>
+                </div>
+            </div>
+            <h2>الفرص السوقية</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>📱 نقص الحلول الذكية</h4>
+                    <p>عدم وجود أجهزة خدمة ذاتية متقدمة في السوق السوري</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔄 الثقافة المتغيرة</h4>
+                    <p>تقبل متزايد للخدمة الذاتية</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📈 الطلب المتزايد</h4>
+                    <p>نمو في حجم المعاملات المالية</p>
+                </div>
+                <div class="feature-card">
+                    <h4>💡 الريادة</h4>
+                    <p>فرصة لتصبح أول شركة تقدم هذا الحل</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: الوصف التفصيلي للحل -->
+        <div class="slide">
+            <h1>الوصف التفصيلي للحل</h1>
+            <h2>المكونات الرئيسية</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>🖥️ الأجهزة</h4>
+                    <ul style="font-size: 1em;">
+                        <li>شاشة لمس تفاعلية</li>
+                        <li>طابعة إيصالات</li>
+                        <li>كاميرات مراقبة</li>
+                        <li>خزائن نقدية آمنة</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>💻 البرمجيات</h4>
+                    <ul style="font-size: 1em;">
+                        <li>واجهة عربية سهلة</li>
+                        <li>نظام إدارة مركزي</li>
+                        <li>تحديث فوري للأسعار</li>
+                        <li>تقارير تفصيلية</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🔒 الأمان</h4>
+                    <ul style="font-size: 1em;">
+                        <li>تشفير قوي</li>
+                        <li>مراقبة مستمرة</li>
+                        <li>نسخ احتياطي</li>
+                        <li>امتثال تنظيمي</li>
+                    </ul>
+                </div>
+            </div>
+            <h2 style="margin-top: 30px;">الوظائف الرئيسية</h2>
+            <ul>
+                <li>💰 <strong>سحب الحوالات:</strong> سحب ذاتي مع التحقق من الهوية</li>
+                <li>💱 <strong>تبديل العملات:</strong> تبديل مع اختيار الفئات</li>
+                <li>📊 <strong>خدمات إضافية:</strong> استعلامات، أسعار، تقارير</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6: السيناريوهات التشغيلية -->
+        <div class="slide">
+            <h1>السيناريوهات التشغيلية</h1>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>سيناريو 1: سحب حوالة ذاتياً</h3>
+                        <p><strong>الوقت:</strong> 2-3 دقائق</p>
+                        <p>إدخال رقم الحوالة → التحقق من الهوية → تأكيد المبلغ → استلام النقد</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>سيناريو 2: تبديل عملة</h3>
+                        <p><strong>الوقت:</strong> 3-4 دقائق</p>
+                        <p>اختيار العملات → إدخال المبلغ → عرض السعر → تأكيد → استلام</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>سيناريو 3: خدمة 24/7</h3>
+                        <p>خدمة متاحة دائماً خارج أوقات الدوام</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>سيناريو 4: مواقع متعددة</h3>
+                        <p>أجهزة داخلية وخارجية في مواقع استراتيجية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: البنية التقنية -->
+        <div class="slide">
+            <h1>البنية التقنية المقترحة</h1>
+            <h2>البنية المعمارية</h2>
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <pre style="font-size: 1.1em; line-height: 1.8;">
+┌─────────────────────────────────┐
+│   أجهزة Kiosk (Edge Devices)    │
+│  ┌──────┐  ┌──────┐  ┌──────┐  │
+│  │ Kiosk│  │ Kiosk│  │ Kiosk│  │
+│  └──┬───┘  └──┬───┘  └──┬───┘  │
+└─────┼─────────┼─────────┼──────┘
+      │         │         │
+      └─────────┴─────────┘
+                │
+      ┌─────────▼─────────┐
+      │   VPN Gateway      │
+      └─────────┬─────────┘
+                │
+      ┌─────────▼─────────┐
+      │ Application Server│
+      └─────────┬─────────┘
+                │
+      ┌─────────▼─────────┐
+      │  Database Cluster │
+      └───────────────────┘
+                </pre>
+            </div>
+            <h2>التقنيات</h2>
+            <ul>
+                <li><strong>Backend:</strong> Python/Node.js, PostgreSQL, Redis</li>
+                <li><strong>Frontend:</strong> React/Vue.js مع واجهة عربية</li>
+                <li><strong>الأمان:</strong> AES-256, TLS 1.3, OAuth 2.0</li>
+                <li><strong>التكامل:</strong> API مع أنظمة الشركة الحالية</li>
+            </ul>
+        </div>
+
+        <!-- Slide 8: الدراسة المالية -->
+        <div class="slide">
+            <h1>الدراسة المالية التفصيلية</h1>
+            <h2>التكاليف الاستثمارية (لكل جهاز)</h2>
+            <table class="comparison-table">
+                <tr>
+                    <th>البند</th>
+                    <th>التكلفة (USD)</th>
+                </tr>
+                <tr>
+                    <td>جهاز Kiosk كامل</td>
+                    <td>15,000 - 25,000</td>
+                </tr>
+                <tr>
+                    <td>شاشة لمس + طابعة</td>
+                    <td>1,100 - 2,100</td>
+                </tr>
+                <tr>
+                    <td>كاميرات + ماسح</td>
+                    <td>700 - 1,400</td>
+                </tr>
+                <tr>
+                    <td>خزائن نقدية</td>
+                    <td>3,000 - 5,000</td>
+                </tr>
+                <tr>
+                    <td>نظام إدارة النقد</td>
+                    <td>2,000 - 3,000</td>
+                </tr>
+                <tr>
+                    <td>UPS + بطاريات</td>
+                    <td>500 - 1,000</td>
+                </tr>
+                <tr style="background: #667eea; color: white; font-weight: bold;">
+                    <td>المجموع لكل جهاز</td>
+                    <td>22,300 - 36,500</td>
+                </tr>
+            </table>
+            <h2 style="margin-top: 30px;">التكاليف الإجمالية (5 أجهزة)</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">250K</div>
+                    <div class="label">التكاليف الأولية</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">60K</div>
+                    <div class="label">التكاليف التشغيلية/سنة</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: الإيرادات المتوقعة -->
+        <div class="slide">
+            <h1>الإيرادات المتوقعة</h1>
+            <h2>سيناريوهات الإيرادات (لكل جهاز)</h2>
+            <table class="comparison-table">
+                <tr>
+                    <th>السيناريو</th>
+                    <th>معاملات/يوم</th>
+                    <th>إيراد يومي</th>
+                    <th>إيراد شهري</th>
+                    <th>إيراد سنوي</th>
+                </tr>
+                <tr>
+                    <td><strong>محافظ</strong></td>
+                    <td>20-30</td>
+                    <td>150-225 USD</td>
+                    <td>4,500-6,750 USD</td>
+                    <td>54,000-81,000 USD</td>
+                </tr>
+                <tr>
+                    <td><strong>متوسط</strong></td>
+                    <td>40-60</td>
+                    <td>300-450 USD</td>
+                    <td>9,000-13,500 USD</td>
+                    <td>108,000-162,000 USD</td>
+                </tr>
+                <tr>
+                    <td><strong>متفائل</strong></td>
+                    <td>80-100</td>
+                    <td>600-750 USD</td>
+                    <td>18,000-22,500 USD</td>
+                    <td>216,000-270,000 USD</td>
+                </tr>
+            </table>
+            <h2 style="margin-top: 30px;">للمرحلة الأولى (5 أجهزة - سيناريو متوسط)</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">450K</div>
+                    <div class="label">إيرادات سنوية</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">390K</div>
+                    <div class="label">صافي الربح</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">156%</div>
+                    <div class="label">ROI سنوي</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: تحليل ROI -->
+        <div class="slide">
+            <h1>تحليل عائد الاستثمار (ROI)</h1>
+            <h2>النتائج المالية (5 أجهزة)</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">18</div>
+                    <div class="label">شهر فترة الاسترداد</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">156%</div>
+                    <div class="label">ROI سنوي</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">1.87M</div>
+                    <div class="label">NPV (5 سنوات)</div>
+                </div>
+            </div>
+            <h2 style="margin-top: 40px;">نقطة التعادل</h2>
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 10px;">
+                <p style="font-size: 1.4em;"><strong>667 معاملة/شهر</strong> (22 معاملة/يوم)</p>
+                <p style="margin-top: 10px; color: #666;">سهل التحقيق في السيناريو المحافظ</p>
+            </div>
+            <h2 style="margin-top: 30px;">التدفقات النقدية المتوقعة</h2>
+            <div class="progress-bar" style="margin: 20px 0;">
+                <div class="progress-fill" style="width: 100%;">السنة 1: 390K USD</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 120%;">السنة 2: 468K USD (+20%)</div>
+            </div>
+        </div>
+
+        <!-- Slide 11: تحليل المخاطر -->
+        <div class="slide">
+            <h1>تحليل المخاطر</h1>
+            <h2>مصفوفة المخاطر</h2>
+            <div class="risk-matrix">
+                <div class="risk-card high">
+                    <h4>🔧 تعطل الأجهزة</h4>
+                    <p><strong>الاحتمالية:</strong> متوسطة<br>
+                    <strong>التأثير:</strong> عالي<br>
+                    <strong>الخطة:</strong> صيانة وقائية + دعم 24/7</p>
+                </div>
+                <div class="risk-card high">
+                    <h4>⚖️ تغيير التنظيمات</h4>
+                    <p><strong>الاحتمالية:</strong> متوسطة<br>
+                    <strong>التأثير:</strong> عالي<br>
+                    <strong>الخطة:</strong> تنسيق دائم + مرونة</p>
+                </div>
+                <div class="risk-card high">
+                    <h4>🎭 التزييف</h4>
+                    <p><strong>الاحتمالية:</strong> متوسطة<br>
+                    <strong>التأثير:</strong> عالي جداً<br>
+                    <strong>الخطة:</strong> أنظمة متقدمة + تأمين</p>
+                </div>
+                <div class="risk-card high">
+                    <h4>🔐 الهجمات السيبرانية</h4>
+                    <p><strong>الاحتمالية:</strong> متوسطة<br>
+                    <strong>التأثير:</strong> عالي جداً<br>
+                    <strong>الخطة:</strong> أمان قوي + مراقبة</p>
+                </div>
+                <div class="risk-card medium">
+                    <h4>👥 تقبل المستخدمين</h4>
+                    <p><strong>الاحتمالية:</strong> متوسطة<br>
+                    <strong>التأثير:</strong> عالي<br>
+                    <strong>الخطة:</strong> توعية + سهولة استخدام</p>
+                </div>
+                <div class="risk-card medium">
+                    <h4>💼 المنافسة</h4>
+                    <p><strong>الاحتمالية:</strong> عالية<br>
+                    <strong>التأثير:</strong> متوسط<br>
+                    <strong>الخطة:</strong> ريادة + تحسين مستمر</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: المقترحات الإضافية -->
+        <div class="slide">
+            <h1>مقترحات تنفيذية إضافية</h1>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>📱 تطبيق الهاتف المحمول</h4>
+                    <p>بحث عن أقرب جهاز، تتبع الحوالات، إشعارات</p>
+                    <p style="color: #667eea; margin-top: 10px;"><strong>التكلفة:</strong> 20-40K USD</p>
+                </div>
+                <div class="feature-card">
+                    <h4>💳 ربط البطاقة الذكية</h4>
+                    <p>دعم البطاقات الذكية للمستقبل</p>
+                    <p style="color: #667eea; margin-top: 10px;"><strong>التكلفة:</strong> 30-50K USD</p>
+                </div>
+                <div class="feature-card">
+                    <h4>💰 أسعار تفضيلية</h4>
+                    <p>خصومات للعملاء الذين يستخدمون الأجهزة</p>
+                    <p style="color: #667eea; margin-top: 10px;"><strong>التكلفة:</strong> تكلفة فرصة</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🗺️ استخدام GIS</h4>
+                    <p>اختيار أفضل مواقع للأجهزة</p>
+                    <p style="color: #667eea; margin-top: 10px;"><strong>التكلفة:</strong> 5-10K USD</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🎁 برنامج ولاء</h4>
+                    <p>نقاط ومكافآت للعملاء المخلصين</p>
+                    <p style="color: #667eea; margin-top: 10px;"><strong>التكلفة:</strong> 10-20K USD</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📊 تحليلات متقدمة</h4>
+                    <p>ذكاء أعمال وتحليلات تنبؤية</p>
+                    <p style="color: #667eea; margin-top: 10px;"><strong>التكلفة:</strong> 25-40K USD</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: خطة التوسع -->
+        <div class="slide">
+            <h1>خطة التوسع المرحلي</h1>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>المرحلة الأولى: التجريب (الشهر 1-6)</h3>
+                        <p><strong>الأجهزة:</strong> 2-3 أجهزة</p>
+                        <p><strong>الميزانية:</strong> 150-200K USD</p>
+                        <p><strong>الأهداف:</strong> اختبار، تحسين، بناء الثقة</p>
+                        <p><strong>المؤشرات:</strong> 20+ معاملة/يوم، رضا > 80%</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>المرحلة الثانية: التوسع (الشهر 7-18)</h3>
+                        <p><strong>الأجهزة:</strong> 10 أجهزة إضافية</p>
+                        <p><strong>الميزانية:</strong> 200-300K USD</p>
+                        <p><strong>الأهداف:</strong> توسيع النطاق، زيادة الإيرادات</p>
+                        <p><strong>المؤشرات:</strong> 40+ معاملة/يوم، ROI > 100%</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>المرحلة الثالثة: التوسع الجغرافي (الشهر 19-36)</h3>
+                        <p><strong>الأجهزة:</strong> 20-30 جهاز إضافي</p>
+                        <p><strong>الميزانية:</strong> 400-600K USD</p>
+                        <p><strong>الأهداف:</strong> تغطية المحافظات، ريادة السوق</p>
+                        <p><strong>المؤشرات:</strong> 60+ معاملة/يوم، حصة سوقية > 30%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: مؤشرات الأداء -->
+        <div class="slide">
+            <h1>مؤشرات الأداء (KPI)</h1>
+            <h2>مؤشرات التشغيل</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">40-60</div>
+                    <div class="label">معاملة/جهاز/يوم</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">&lt; 3</div>
+                    <div class="label">دقائق/معاملة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">&gt; 99%</div>
+                    <div class="label">وقت التشغيل</div>
+                </div>
+            </div>
+            <h2 style="margin-top: 40px;">مؤشرات المالية</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">9-13.5K</div>
+                    <div class="label">إيرادات/جهاز/شهر</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">&gt; 25%</div>
+                    <div class="label">صافي الربح</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">&gt; 100%</div>
+                    <div class="label">ROI سنوي</div>
+                </div>
+            </div>
+            <h2 style="margin-top: 40px;">مؤشرات العملاء</h2>
+            <ul>
+                <li>رضا العملاء: <span class="highlight">&gt; 85%</span></li>
+                <li>معدل التكرار: <span class="highlight">&gt; 60%</span></li>
+                <li>معدل الشكاوى: <span class="highlight">&lt; 1%</span></li>
+            </ul>
+        </div>
+
+        <!-- Slide 15: الخلاصة والتوصيات -->
+        <div class="slide">
+            <h1>الخلاصة النهائية والتوصيات</h1>
+            <h2>الخلاصة</h2>
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 15px; margin: 20px 0;">
+                <p style="font-size: 1.5em; line-height: 2;">
+                    مشروع أجهزة الخدمة الذاتية هو مشروع <strong>استراتيجي، مجدٍ اقتصادياً، وقابل للتوسع</strong>
+                </p>
+            </div>
+            <h2>المزايا الرئيسية</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>🚀 فرصة ريادية</h4>
+                    <p>ريادة السوق في مجال الخدمة الذاتية</p>
+                </div>
+                <div class="feature-card">
+                    <h4>💰 عائد عالي</h4>
+                    <p>ROI > 150% سنوياً</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📈 قابلية التوسع</h4>
+                    <p>نموذج قابل للتكرار</p>
+                </div>
+                <div class="feature-card">
+                    <h4>⭐ تحسين الخدمة</h4>
+                    <p>تجربة عملاء محسنة</p>
+                </div>
+            </div>
+            <h2 style="margin-top: 40px;">التوصيات</h2>
+            <ul style="font-size: 1.2em;">
+                <li>✅ <strong>البدء الفوري</strong> بالمرحلة التجريبية</li>
+                <li>✅ <strong>الاستثمار الكافي</strong> للنجاح</li>
+                <li>✅ <strong>التركيز على الجودة</strong> في الأجهزة والبرمجيات</li>
+                <li>✅ <strong>الأمان أولاً</strong> في جميع الجوانب</li>
+                <li>✅ <strong>التوعية الشاملة</strong> للعملاء</li>
+                <li>✅ <strong>المراقبة المستمرة</strong> والتحسين</li>
+            </ul>
+            <div style="text-align: center; margin-top: 50px; font-size: 1.3em; color: #667eea;">
+                <p><strong>شكراً لكم</strong></p>
+                <p style="margin-top: 20px; font-size: 1em; color: #666;">شركة الفؤاد للصرافة والحوالات المالية</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)">← السابق</button>
+        <button class="nav-btn" id="next-btn" onclick="changeSlide(1)">التالي →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            if (n >= totalSlides) currentSlide = 0;
+            if (n < 0) currentSlide = totalSlides - 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            
+            // تحديث أزرار التنقل
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            showSlide(currentSlide);
+        }
+
+        // التنقل بالكيبورد
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+        });
+
+        // التمرير بالماوس
+        let isScrolling = false;
+        document.addEventListener('wheel', (e) => {
+            if (isScrolling) return;
+            isScrolling = true;
+            setTimeout(() => { isScrolling = false; }, 500);
+            
+            if (e.deltaY > 0) changeSlide(1);
+            else changeSlide(-1);
+        });
+
+        // تهيئة أولية
+        showSlide(0);
+    </script>
+</body>
+</html>
+
